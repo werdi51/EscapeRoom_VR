@@ -7,7 +7,7 @@ public class ChestController : MonoBehaviour
     [SerializeField] private Transform lidPivot;
     [SerializeField] private Vector3 closedLocalEuler = Vector3.zero;
     [SerializeField] private Vector3 openLocalEuler = new Vector3(-100f, 0f, 0f);
-    [SerializeField] private float openDuration = 1.0f;
+    [SerializeField] private float openDuration = 2.0f;
 
     [Header("Состояние")]
     [SerializeField] private bool isOpened;

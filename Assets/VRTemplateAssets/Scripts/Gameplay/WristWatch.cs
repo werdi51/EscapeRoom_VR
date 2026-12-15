@@ -19,6 +19,10 @@ public class WristWatch : MonoBehaviour
     [SerializeField] private TMP_Text hintText;
     [SerializeField] private TMP_Text statusText;
 
+    [Header("Модель контроллера")]
+    [Tooltip("Меши контроллера, которые прячутся, пока экран часов поднят")]
+    [SerializeField] private GameObject controllerModel;
+
     [Header("Появление экрана")]
     // Мировые единицы: риг увеличен в 3 раза, поэтому 1.9 — это примерно 0.63 м от глаз.
     [SerializeField] private float showDistance = 1.9f;
@@ -47,6 +51,23 @@ public class WristWatch : MonoBehaviour
 
         if (tapInteractable != null)
             tapInteractable.selectEntered.AddListener(OnSelectEntered);
+
+        // Если ссылка не задана, ищем меши контроллера вверх по иерархии:
+        // ClickArea -> ScreenRoot -> LeftWatch -> Left Controller.
+        if (controllerModel == null)
+        {
+            Transform controller = transform.parent != null
+                ? transform.parent.parent != null
+                    ? transform.parent.parent.parent
+                    : null
+                : null;
+            if (controller != null)
+            {
+                Transform visual = controller.Find("Left Controller Visual/UniversalController");
+                if (visual != null)
+                    controllerModel = visual.gameObject;
+            }
+        }
 
         Camera camera = Camera.main;
         if (camera != null)
@@ -131,6 +152,10 @@ public class WristWatch : MonoBehaviour
 
         if (tapArea != null)
             tapArea.enabled = alpha > 0.5f;
+
+        // Пока экран поднят, прячем меши контроллера: иначе они закрывают таймер.
+        if (controllerModel != null)
+            controllerModel.SetActive(alpha <= 0.5f);
     }
 
     private void UpdateTimer()

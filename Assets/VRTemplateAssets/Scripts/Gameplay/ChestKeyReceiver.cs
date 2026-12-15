@@ -11,8 +11,8 @@ public class ChestKeyReceiver : MonoBehaviour
 
     [Header("Куда вставлять ключ")]
     [SerializeField] private Transform snapPoint;
-    [SerializeField] private Vector3 snapLocalPosition = Vector3.zero;
-    [SerializeField] private Vector3 snapLocalEulerAngles = new Vector3(90f, 0f, 0f);
+    [SerializeField] private Vector3 snapLocalPosition = new Vector3(0f, 0f, 0.01f);
+    [SerializeField] private Vector3 snapLocalEulerAngles = new Vector3(0f, 180f, 0f);
 
     [Header("Состояние")]
     [SerializeField] private bool used;
@@ -62,7 +62,8 @@ public class ChestKeyReceiver : MonoBehaviour
         }
 
         // Фиксируем ключ в точке замка и запрещаем забирать обратно.
-        keyObject.transform.SetParent(snapPoint, false);
+        // worldPositionStays = true сохраняет мировой масштаб ключа (замок может быть отмасштабирован).
+        keyObject.transform.SetParent(snapPoint, true);
         keyObject.transform.localPosition = snapLocalPosition;
         keyObject.transform.localEulerAngles = snapLocalEulerAngles;
 
