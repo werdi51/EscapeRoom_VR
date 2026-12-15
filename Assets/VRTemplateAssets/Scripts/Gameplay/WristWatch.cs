@@ -114,8 +114,10 @@ public class WristWatch : MonoBehaviour
             Vector3 toHead = head.position - screen.position;
             float distance = toHead.magnitude;
 
+            // Текст на канвасе читается с обратной стороны от оси Z, поэтому экран
+            // считается поднятым, когда голова находится со стороны лицевой плоскости.
             if (distance > 0.0001f && distance <= showDistance)
-                raised = Vector3.Dot(screen.forward, toHead / distance) >= minFacing;
+                raised = Vector3.Dot(screen.forward, toHead / distance) <= -minFacing;
         }
 
         alpha = Mathf.MoveTowards(alpha, raised ? 1f : 0f, fadeSpeed * Time.deltaTime);
